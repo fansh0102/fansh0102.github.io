@@ -139,3 +139,12 @@ footer { margin-top: 72px; color: #9ca3af; font-size: 13px; text-align: center; 
   .todo { background: none; color: inherit; }
   .item { break-inside: avoid; }
 }
+
+/* 首页黑色胶囊里的一句话签名，字体只含“无线进步”四个字（站酷庆科黄油体，SIL OFL 开源授权）
+   改了文字需要重新生成字体文件，否则新字会退回系统字体 */
+@font-face {
+  font-family: "Motto";
+  src: url("fonts/motto.woff2") format("woff2");
+  font-display: swap;
+}
+.motto { font-family: "Motto", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 19px; font-weight: 400; letter-spacing: 2px; }
