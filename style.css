@@ -1,0 +1,141 @@
+/* 全站公共样式：首页、简历、项目页共用 —— 浅色网格 + 左侧导航栏 */
+:root {
+  --bg: #f3f4f7;
+  --card: #ffffff;
+  --text: #111318;
+  --muted: #6b7280;
+  --sub: #5b6b82;          /* 标题第二行的灰蓝色 */
+  --border: #e5e7eb;
+  --soft: #f3f4f6;
+  --green: #10b981;
+  --grid: rgba(17, 24, 39, .045);
+  --side-w: 96px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+::selection { background: #dbeafe; }
+body {
+  margin: 0; min-height: 100vh;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.75;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 42px 42px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 42px 42px,
+    var(--bg);
+  background-attachment: fixed;
+}
+a { color: var(--text); text-decoration: none; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* ===== 左侧导航栏 ===== */
+.side {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 20; width: var(--side-w);
+  background: #fff; border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 0 18px;
+}
+.side a {
+  width: 72px; padding: 10px 0 8px; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--muted); font-size: 12px; line-height: 1.2; transition: background .15s, color .15s;
+}
+.side a:hover { background: var(--soft); color: var(--text); }
+.side a.on { background: #eef0f4; color: var(--text); font-weight: 600; }
+.side a.me { padding: 0; margin-bottom: 14px; background: none; }
+.side a.me img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.side .bottom { margin-top: auto; }
+
+/* ===== 主内容区 ===== */
+.main { margin-left: var(--side-w); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 96px 28px 64px; }
+
+/* 大标题：两行，第二行灰蓝 */
+h1 {
+  margin: 0; text-align: center;
+  font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1.18; letter-spacing: -.02em;
+}
+h1 .sub { color: var(--sub); }
+.hero-avatar {
+  display: block; width: 88px; height: 88px; margin: 0 auto 28px; border-radius: 50%;
+  object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(17, 24, 39, .12);
+}
+
+/* 胶囊标签行 */
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 36px 0 40px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #fff; border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 16px; font: inherit; font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--text);
+  cursor: default; transition: border-color .15s, box-shadow .15s;
+}
+.pill svg { width: 16px; height: 16px; }
+a.pill, button.pill { cursor: pointer; }
+a.pill:hover, button.pill:hover { border-color: #cbd0d8; box-shadow: 0 2px 8px rgba(17, 24, 39, .06); }
+.pill.dark { background: var(--text); color: #fff; border-color: var(--text); font-weight: 600; padding: 8px 18px 8px 12px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(16, 185, 129, .25); }
+
+/* 卡片 */
+.card {
+  background: var(--card); border-radius: 20px; padding: 26px 30px;
+  border: 1px solid rgba(17, 24, 39, .04);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 12px 32px rgba(17, 24, 39, .06);
+}
+.card + .card { margin-top: 16px; }
+a.card { display: block; transition: transform .2s, box-shadow .2s; }
+a.card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 18px 40px rgba(17, 24, 39, .1); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.grid .card + .card { margin-top: 0; }
+
+h2 { font-size: 20px; font-weight: 700; margin: 52px 0 16px; letter-spacing: -.01em; }
+h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.center { text-align: center; }
+.more { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+
+/* 经历条目（简历/项目通用） */
+.item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; }
+.item-head .date { background: var(--soft); color: var(--muted); font-size: 13px; padding: 2px 12px; border-radius: 999px; white-space: nowrap; }
+.item-sub { color: var(--sub); font-size: 14.5px; font-weight: 500; margin: 4px 0 10px; }
+.item ul { margin: 8px 0 0; padding-left: 20px; }
+.item li { margin: 4px 0; }
+.item li::marker { color: #9ca3af; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tags span { background: var(--soft); color: #374151; font-size: 13px; padding: 3px 12px; border-radius: 999px; }
+
+/* 待填写的占位内容，填完后删掉 class="todo" 即可 */
+.todo { background: #fef3c7; color: #92400e; border-radius: 4px; padding: 0 4px; }
+h1 .todo, h3.todo { padding: 0 6px; }
+
+footer { margin-top: 72px; color: #9ca3af; font-size: 13px; text-align: center; }
+
+/* ===== 手机：左侧栏变底部标签栏 ===== */
+@media (max-width: 720px) {
+  .side {
+    top: auto; right: 0; width: auto; height: 64px; padding: 0 8px;
+    flex-direction: row; justify-content: space-around; gap: 0;
+    border-right: 0; border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .side a { width: auto; flex: 1; max-width: 88px; padding: 8px 0 6px; }
+  .side a.me { display: none; }
+  .side .bottom { margin-top: 0; }
+  .main { margin-left: 0; }
+  .wrap { padding: 56px 18px 104px; }
+  .card { padding: 22px 20px; }
+}
+
+/* ===== 打印简历：去掉导航与装饰 ===== */
+@media print {
+  body { background: #fff !important; }
+  .side, footer, .no-print { display: none !important; }
+  .main { margin: 0; }
+  .wrap { padding: 0; max-width: none; }
+  h1 { font-size: 30px; text-align: left; }
+  .pills { justify-content: flex-start; margin: 12px 0 20px; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+  h2 { border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-top: 24px; }
+  .todo { background: none; color: inherit; }
+  .item { break-inside: avoid; }
+}

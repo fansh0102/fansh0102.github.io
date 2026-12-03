@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简历 · Felix Fan</title>
+  <meta name="description" content="个人简历">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="side">
+    <a class="me" href="./" title="Felix Fan"><img src="avatar.jpg" alt="Felix Fan 的头像"></a>
+    <a href="./"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>首页</span></a>
+    <a href="resume.html" class="on"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg><span>简历</span></a>
+    <a href="projects.html"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>项目</span></a>
+    <a href="https://github.com/fansh0102" target="_blank" rel="noopener" class="bottom"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span></a>
+  </nav>
+
+  <main class="main">
+    <div class="wrap">
+      <h1>Felix Fan<br><span class="sub">个人简历</span></h1>
+
+      <div class="pills">
+        <span class="pill dark"><span class="dot"></span><span class="todo">求职意向 / 当前职位</span></span>
+        <span class="pill"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="todo">所在城市</span></span>
+        <a class="pill" href="https://github.com/fansh0102" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>github.com/fansh0102</a>
+        <!-- <a class="pill" href="mailto:you@example.com">邮箱</a> -->
+        <button class="pill no-print" onclick="print()"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>打印 / 存为 PDF</button>
+      </div>
+
+      <section class="card">
+        <p style="margin:0" class="todo">个人简介：3～5 句话概括几年经验、主攻方向、核心优势、代表性成果。</p>
+      </section>
+
+      <h2>工作经历</h2>
+      <!-- 复制一个 <div class="card item">…</div> 即可新增一段经历，按时间倒序排列 -->
+      <div class="card item">
+        <div class="item-head">
+          <h3 class="todo">公司名称</h3>
+          <span class="date todo">2023.07 – 至今</span>
+        </div>
+        <div class="item-sub todo">职位 · 部门</div>
+        <ul>
+          <li class="todo">负责什么：一句话说明你的职责范围。</li>
+          <li class="todo">做成了什么：最好带数字，例如“把接口响应时间从 800ms 降到 200ms”。</li>
+          <li class="todo">其他亮点。</li>
+        </ul>
+      </div>
+      <div class="card item">
+        <div class="item-head">
+          <h3 class="todo">公司名称</h3>
+          <span class="date todo">2021.07 – 2023.06</span>
+        </div>
+        <div class="item-sub todo">职位 · 部门</div>
+        <ul>
+          <li class="todo">职责与成果。</li>
+        </ul>
+      </div>
+
+      <h2>教育经历</h2>
+      <div class="card item">
+        <div class="item-head">
+          <h3 class="todo">学校名称</h3>
+          <span class="date todo">2017.09 – 2021.06</span>
+        </div>
+        <div class="item-sub todo">专业 · 学历</div>
+        <ul>
+          <li class="todo">可选：GPA、奖学金、相关课程、竞赛获奖。</li>
+        </ul>
+      </div>
+
+      <h2>专业技能</h2>
+      <div class="card item">
+        <ul style="margin:0">
+          <li class="todo">编程语言：……</li>
+          <li class="todo">框架 / 工具：……</li>
+          <li class="todo">其他：英语水平、证书等。</li>
+        </ul>
+      </div>
+
+      <h2>项目经历</h2>
+      <p>详见 <a class="pill" href="projects.html">项目页 →</a></p>
+
+      <footer>© <span id="y"></span> Felix Fan · 由 GitHub Pages 托管</footer>
+    </div>
+  </main>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
