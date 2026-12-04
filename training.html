@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>培训 · Felix Fan</title>
+  <meta name="description" content="IDC 运维培训模块（受访问密码保护）">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 左侧导航栏：各页面保持一致，只是 class="on" 的位置不同 -->
+  <nav class="side">
+    <a class="me" href="./" title="Felix Fan"><img src="avatar.jpg" alt="Felix Fan 的头像"></a>
+    <a href="./"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>首页</span></a>
+    <a href="projects.html"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>项目</span></a>
+    <a href="training.html" class="on"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg><span>培训</span></a>
+    <a href="https://github.com/fansh0102" target="_blank" rel="noopener" class="bottom"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span></a>
+  </nav>
+
+  <main class="main">
+    <div class="wrap">
+      <!-- 未解锁状态展示的密码验证区 -->
+      <section id="gate-view">
+        <h1>培训模块<br><span class="sub">受访问密码保护</span></h1>
+        <div class="card gate-card">
+          <div class="co-head">
+            <span class="co-icon"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <div>
+              <h3>请输入访问密码</h3>
+              <div class="muted small">内容与原版课件均经 AES-256-GCM 加密，输入密码后本地实时解密</div>
+            </div>
+          </div>
+          <form id="unlock-form" class="gate-form" autocomplete="off">
+            <div class="gate-input-wrap">
+              <input id="gate-pwd" type="password" placeholder="输入访问密码" required autofocus>
+              <button type="button" id="gate-eye" class="gate-eye" title="显示或隐藏密码" aria-label="显示或隐藏密码">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <button type="submit" id="gate-submit" class="pill on" style="padding:10px 22px">解锁培训内容 →</button>
+          </form>
+          <div id="gate-err" class="gate-err" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- 解密后注入培训模块内容 -->
+      <div id="training-content" hidden></div>
+
+      <footer>© <span id="y"></span> Felix Fan · 由 GitHub Pages 托管</footer>
+    </div>
+  </main>
+
+  <script id="encrypted-training" type="application/json">{"salt":"d1HB9x3j+MTvtbi5TuvQEQ==","iv":"jsp65dOBUGTtG760","iter":150000,"data":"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"}</script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    (function () {
+      var SESSION_KEY = 'felix_training_pwd';
+      var payload = JSON.parse(document.getElementById('encrypted-training').textContent);
+      var gateView = document.getElementById('gate-view');
+      var contentEl = document.getElementById('training-content');
+      var form = document.getElementById('unlock-form');
+      var pwdInput = document.getElementById('gate-pwd');
+      var eyeBtn = document.getElementById('gate-eye');
+      var errEl = document.getElementById('gate-err');
+      var submitBtn = document.getElementById('gate-submit');
+      var activePwd = '';
+      var slideUrls = [];
+      var pdfBlobUrl = '';
+      var currentSlide = 0;
+
+      function b64ToBytes(b64) {
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function decryptBytes(pwd, saltBytes, ivBytes, iter, dataBytes) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('NO_SUBTLE');
+        }
+        var enc = new TextEncoder();
+        var keyMaterial = await crypto.subtle.importKey(
+          'raw', enc.encode(pwd), 'PBKDF2', false, ['deriveKey']
+        );
+        var aesKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations: iter, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        return crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: ivBytes },
+          aesKey,
+          dataBytes
+        );
+      }
+
+      async function fetchAndDecrypt(url, pwd) {
+        var resp = await fetch(url);
+        if (!resp.ok) throw new Error('HTTP_' + resp.status);
+        var raw = new Uint8Array(await resp.arrayBuffer());
+        return decryptBytes(pwd, raw.slice(0, 16), raw.slice(16, 28), payload.iter, raw.slice(28));
+      }
+
+      async function decryptWithPassword(pwd) {
+        var plainBuf = await decryptBytes(
+          pwd,
+          b64ToBytes(payload.salt),
+          b64ToBytes(payload.iv),
+          payload.iter,
+          b64ToBytes(payload.data)
+        );
+        return new TextDecoder().decode(plainBuf);
+      }
+
+      function renderSlideAt(idx) {
+        if (!slideUrls.length) return;
+        currentSlide = Math.max(0, Math.min(slideUrls.length - 1, idx));
+        var imgEl = contentEl.querySelector('#idc-ppt-img');
+        var counterEl = contentEl.querySelector('#idc-ppt-counter');
+        var fsBadgeEl = contentEl.querySelector('#idc-ppt-fs-badge');
+        var prevBtn = contentEl.querySelector('#idc-ppt-prev');
+        var nextBtn = contentEl.querySelector('#idc-ppt-next');
+        var prevBtn2 = contentEl.querySelector('#idc-ppt-prev2');
+        var nextBtn2 = contentEl.querySelector('#idc-ppt-next2');
+        var thumbs = contentEl.querySelectorAll('#idc-ppt-thumbs .ppt-thumb');
+
+        if (imgEl) imgEl.src = slideUrls[currentSlide];
+        var label = (currentSlide + 1) + ' / ' + slideUrls.length;
+        if (counterEl) counterEl.textContent = label;
+        if (fsBadgeEl) fsBadgeEl.textContent = label;
+        if (prevBtn) prevBtn.disabled = currentSlide === 0;
+        if (prevBtn2) prevBtn2.disabled = currentSlide === 0;
+        if (nextBtn) nextBtn.disabled = currentSlide === slideUrls.length - 1;
+        if (nextBtn2) nextBtn2.disabled = currentSlide === slideUrls.length - 1;
+
+        thumbs.forEach(function (t, i) {
+          var on = i === currentSlide;
+          t.classList.toggle('on', on);
+          if (on && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      }
+
+      async function loadIdcSlides() {
+        var statusEl = contentEl.querySelector('#idc-ppt-status');
+        var viewerEl = contentEl.querySelector('#idc-ppt-viewer');
+        var dlBtn = contentEl.querySelector('#idc-pdf-dl');
+        if (!viewerEl || slideUrls.length) {
+          if (viewerEl && slideUrls.length) renderSlideAt(currentSlide);
+          return;
+        }
+
+        try {
+          if (statusEl) statusEl.textContent = '正在加载并解密原版 PPT 课件（共 25 页）…';
+          var plainBuf = await fetchAndDecrypt('assets/idc-ops-slides.enc', activePwd);
+          var view = new DataView(plainBuf);
+          var count = view.getUint32(0, false);
+          var offset = 4;
+          for (var i = 0; i < count; i++) {
+            var len = view.getUint32(offset, false);
+            offset += 4;
+            var slice = new Uint8Array(plainBuf, offset, len);
+            offset += len;
+            slideUrls.push(URL.createObjectURL(new Blob([slice], { type: 'image/webp' })));
+          }
+
+          var thumbsEl = contentEl.querySelector('#idc-ppt-thumbs');
+          var gridEl = contentEl.querySelector('#idc-ppt-grid');
+          if (thumbsEl) {
+            thumbsEl.innerHTML = '';
+            slideUrls.forEach(function (url, idx) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'ppt-thumb';
+              b.innerHTML = '<img src="' + url + '" alt="第 ' + (idx + 1) + ' 页"><span>' + (idx + 1) + '</span>';
+              b.addEventListener('click', function () { renderSlideAt(idx); });
+              thumbsEl.appendChild(b);
+            });
+          }
+          if (gridEl) {
+            gridEl.innerHTML = '';
+            slideUrls.forEach(function (url, idx) {
+              var div = document.createElement('div');
+              div.className = 'ppt-grid-item';
+              div.innerHTML = '<span class="ppt-grid-badge">' + (idx + 1) + ' / ' + slideUrls.length + '</span><img src="' + url + '" alt="第 ' + (idx + 1) + ' 页" loading="lazy">';
+              gridEl.appendChild(div);
+            });
+          }
+
+          if (statusEl) statusEl.hidden = true;
+          viewerEl.hidden = false;
+          if (dlBtn) dlBtn.hidden = false;
+          renderSlideAt(0);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '课件解密或加载失败，请刷新重试。';
+        }
+      }
+
+      function bindTrainingInteractions() {
+        var hub = contentEl.querySelector('#course-hub');
+        var details = contentEl.querySelectorAll('.course-detail');
+
+        function openCourse(courseId) {
+          var target = contentEl.querySelector('#course-' + courseId);
+          if (!target) return;
+          if (hub) hub.hidden = true;
+          details.forEach(function (d) { d.hidden = d !== target; });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (courseId === 'idc-ops') loadIdcSlides();
+        }
+
+        function backToHub() {
+          details.forEach(function (d) { d.hidden = true; });
+          if (hub) hub.hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        contentEl.querySelectorAll('[data-open-course]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openCourse(btn.getAttribute('data-open-course'));
+          });
+        });
+
+        contentEl.querySelectorAll('[data-back-hub]').forEach(function (btn) {
+          btn.addEventListener('click', backToHub);
+        });
+
+        var prevBtn = contentEl.querySelector('#idc-ppt-prev');
+        var nextBtn = contentEl.querySelector('#idc-ppt-next');
+        var prevBtn2 = contentEl.querySelector('#idc-ppt-prev2');
+        var nextBtn2 = contentEl.querySelector('#idc-ppt-next2');
+        if (prevBtn) prevBtn.addEventListener('click', function () { renderSlideAt(currentSlide - 1); });
+        if (prevBtn2) prevBtn2.addEventListener('click', function () { renderSlideAt(currentSlide - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { renderSlideAt(currentSlide + 1); });
+        if (nextBtn2) nextBtn2.addEventListener('click', function () { renderSlideAt(currentSlide + 1); });
+
+        var singleEl = contentEl.querySelector('#idc-ppt-single');
+        var allEl = contentEl.querySelector('#idc-ppt-all');
+        var modeBtn = contentEl.querySelector('#idc-ppt-mode');
+        var modeBtn2 = contentEl.querySelector('#idc-ppt-mode2');
+        if (modeBtn && singleEl && allEl) {
+          modeBtn.addEventListener('click', function () { singleEl.hidden = true; allEl.hidden = false; });
+        }
+        if (modeBtn2 && singleEl && allEl) {
+          modeBtn2.addEventListener('click', function () { allEl.hidden = true; singleEl.hidden = false; });
+        }
+
+        // 全屏播放切换（优先原生 Fullscreen API，不支持时平滑回退到网页全屏）
+        var stageEl = contentEl.querySelector('#idc-ppt-stage');
+        var fsBtnTop = contentEl.querySelector('#idc-ppt-fs-top');
+        var fsBtnCtrl = contentEl.querySelector('#idc-ppt-fs');
+        var slideImg = contentEl.querySelector('#idc-ppt-img');
+
+        function isFullscreenNow() {
+          return !!(document.fullscreenElement || document.webkitFullscreenElement || (stageEl && stageEl.classList.contains('is-fullscreen')));
+        }
+
+        function syncFullscreenUi() {
+          var active = isFullscreenNow();
+          document.documentElement.classList.toggle('ppt-fs-open', !!(stageEl && stageEl.classList.contains('is-fullscreen')));
+          if (fsBtnTop) {
+            var span = fsBtnTop.querySelector('span');
+            if (span) span.textContent = active ? '退出全屏' : '全屏';
+          }
+          if (fsBtnCtrl) fsBtnCtrl.textContent = active ? '退出全屏' : '全屏播放 ⛶';
+        }
+
+        function enterFullscreen() {
+          if (!stageEl) return;
+          // 同步立即开启网页全屏，避免受限环境 requestFullscreen Promise 挂起导致无响应
+          stageEl.classList.add('is-fullscreen');
+          syncFullscreenUi();
+          try {
+            if (document.fullscreenEnabled && stageEl.requestFullscreen) {
+              Promise.resolve(stageEl.requestFullscreen()).catch(function () {});
+            } else if (document.webkitFullscreenEnabled && stageEl.webkitRequestFullscreen) {
+              stageEl.webkitRequestFullscreen();
+            }
+          } catch (err) {}
+        }
+
+        function exitFullscreen() {
+          if (stageEl) stageEl.classList.remove('is-fullscreen');
+          syncFullscreenUi();
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) {
+              Promise.resolve(document.exitFullscreen()).catch(function () {});
+            } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
+            }
+          } catch (err) {}
+        }
+
+        function toggleFullscreen() {
+          if (isFullscreenNow()) exitFullscreen();
+          else enterFullscreen();
+        }
+
+        if (fsBtnTop) fsBtnTop.addEventListener('click', toggleFullscreen);
+        if (fsBtnCtrl) fsBtnCtrl.addEventListener('click', toggleFullscreen);
+        if (slideImg) slideImg.addEventListener('dblclick', toggleFullscreen);
+        document.addEventListener('fullscreenchange', function () {
+          if (!document.fullscreenElement && stageEl) stageEl.classList.remove('is-fullscreen');
+          syncFullscreenUi();
+        });
+        document.addEventListener('webkitfullscreenchange', function () {
+          if (!document.webkitFullscreenElement && stageEl) stageEl.classList.remove('is-fullscreen');
+          syncFullscreenUi();
+        });
+        contentEl._toggleFs = toggleFullscreen;
+        contentEl._exitFs = exitFullscreen;
+
+        var dlBtn = contentEl.querySelector('#idc-pdf-dl');
+        if (dlBtn) {
+          dlBtn.addEventListener('click', async function () {
+            if (!pdfBlobUrl) {
+              dlBtn.disabled = true;
+              dlBtn.textContent = '正在准备 PDF…';
+              try {
+                var pdfBuf = await fetchAndDecrypt('assets/idc-ops.enc', activePwd);
+                pdfBlobUrl = URL.createObjectURL(new Blob([pdfBuf], { type: 'application/pdf' }));
+              } catch (e) {
+                dlBtn.textContent = '下载失败，请重试';
+                dlBtn.disabled = false;
+                return;
+              }
+              dlBtn.disabled = false;
+              dlBtn.textContent = '下载原版 PDF ↓';
+            }
+            var a = document.createElement('a');
+            a.href = pdfBlobUrl;
+            a.download = 'IDC运维培训-GPU数据中心布线逻辑标签规范与故障排查.pdf';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          });
+        }
+
+        try {
+          var params = new URLSearchParams(location.search);
+          var initialCourse = params.get('course');
+          if (initialCourse) openCourse(initialCourse);
+        } catch (e) {}
+
+        contentEl.querySelectorAll('[data-lock-btn]').forEach(function (lockBtn) {
+          lockBtn.addEventListener('click', function () {
+            if (contentEl._exitFs) contentEl._exitFs();
+            try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+            slideUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+            slideUrls = [];
+            currentSlide = 0;
+            if (pdfBlobUrl) {
+              URL.revokeObjectURL(pdfBlobUrl);
+              pdfBlobUrl = '';
+            }
+            activePwd = '';
+            contentEl.innerHTML = '';
+            contentEl.hidden = true;
+            gateView.hidden = false;
+            errEl.textContent = '';
+            pwdInput.value = '';
+            pwdInput.focus();
+          });
+        });
+      }
+
+      window.addEventListener('keydown', function (e) {
+        var courseEl = contentEl.querySelector('#course-idc-ops');
+        var singleEl = contentEl.querySelector('#idc-ppt-single');
+        if (!courseEl || courseEl.hidden || !singleEl || singleEl.hidden || !slideUrls.length) return;
+        if (e.key === 'ArrowLeft') renderSlideAt(currentSlide - 1);
+        else if (e.key === 'ArrowRight') renderSlideAt(currentSlide + 1);
+        else if ((e.key === 'f' || e.key === 'F') && contentEl._toggleFs) contentEl._toggleFs();
+        else if (e.key === 'Escape' && contentEl._exitFs) contentEl._exitFs();
+      });
+
+      async function tryUnlock(pwd, silent) {
+        if (!silent) {
+          errEl.textContent = '';
+          submitBtn.disabled = true;
+          submitBtn.textContent = '正在解密…';
+        }
+        try {
+          var html = await decryptWithPassword(pwd);
+          activePwd = pwd;
+          contentEl.innerHTML = html;
+          gateView.hidden = true;
+          contentEl.hidden = false;
+          try { sessionStorage.setItem(SESSION_KEY, pwd); } catch (e) {}
+          bindTrainingInteractions();
+        } catch (err) {
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+          if (!silent) {
+            errEl.textContent = err && err.message === 'NO_SUBTLE'
+              ? '当前浏览器环境不支持本地加密接口，请通过 HTTPS 或本地 HTTP 服务访问。'
+              : '密码错误，请核对后重试。';
+            pwdInput.select();
+          }
+        } finally {
+          if (!silent) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '解锁培训内容 →';
+          }
+        }
+      }
+
+      if (eyeBtn) {
+        eyeBtn.addEventListener('click', function () {
+          pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pwd = pwdInput.value;
+        if (!pwd) return;
+        tryUnlock(pwd, false);
+      });
+
+      try {
+        var cached = sessionStorage.getItem(SESSION_KEY);
+        if (cached) tryUnlock(cached, true);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

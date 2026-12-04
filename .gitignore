@@ -2,3 +2,9 @@
 CLAUDE.md
 AGENTS.md
 GEMINI.md
+
+# 培训模块本地明文源文件与加密工具（不推送到公开仓库）
+training.src.html
+idc-ops-training.pdf
+slides_src/
+encrypt-training.mjs

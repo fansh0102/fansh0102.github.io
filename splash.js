@@ -11,7 +11,7 @@
   try {
     if (document.referrer) {
       var ref = new URL(document.referrer);
-      fromInternal = ref.origin === location.origin && /\/projects\.html$/i.test(ref.pathname);
+      fromInternal = ref.origin === location.origin && /\/(projects|training)\.html$/i.test(ref.pathname);
     }
   } catch (e) {}
 
