@@ -410,8 +410,9 @@ html:not(.splashing) .splash:not(.is-leaving), .splash.is-hidden { display: none
 .gate-eye svg { width: 18px; height: 18px; }
 .gate-err { margin-top: 12px; font-size: 13.5px; font-weight: 600; color: #b91c1c; min-height: 1.4em; }
 
-/* 培训模块小方块卡片网格 */
+/* 培训与项目模块小方块卡片网格 */
 .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px; }
+.course-grid .card + .card { margin-top: 0; }
 .course-card {
   display: flex; flex-direction: column; text-align: left; width: 100%; font: inherit; color: var(--text);
   cursor: pointer; transition: transform .2s, box-shadow .2s, border-color .2s;
@@ -427,11 +428,13 @@ html:not(.splashing) .splash:not(.is-leaving), .splash.is-hidden { display: none
 }
 .course-card.upcoming:hover { transform: none; border-color: var(--border); box-shadow: none; }
 .course-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.course-top svg { color: #0891b2; flex-shrink: 0; }
 .course-badge {
   font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
   background: var(--soft); color: #0f5f7a; border: 1px solid rgba(6, 182, 212, .2);
 }
 .course-badge.lock { background: rgba(16, 185, 129, .1); color: #065f46; border-color: rgba(16, 185, 129, .24); }
+.course-badge.todo { background: #fef3c7; color: #92400e; border-color: rgba(217, 119, 6, .28); }
 .course-card h3 { font-size: 17.5px; margin: 0 0 6px; }
 .course-card p { margin: 0; flex: 1; }
 .course-foot {

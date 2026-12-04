@@ -66,6 +66,9 @@
     if (window.__initTrainingPlayer) {
       window.__initTrainingPlayer(appShell);
     }
+    if (window.__initProjectsView) {
+      window.__initProjectsView(appShell);
+    }
   }
 
   async function mountDecryptedPage(hexKey) {
