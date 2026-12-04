@@ -550,6 +550,17 @@ html:not(.splashing) .splash:not(.is-leaving), .splash.is-hidden { display: none
   color: #fff;
   border-color: rgba(255, 255, 255, .24);
 }
+.topo-stage {
+  background: #f4f7fb;
+  border-color: var(--border);
+}
+.topo-stage .rack-3d-loading {
+  background: #f4f7fb;
+  color: #475569;
+}
+.topo-stage .rack-3d-frame {
+  background: #e9eef4;
+}
 @media (max-width: 720px) {
   .rack-3d-loading, .rack-3d-frame { height: 70vh; min-height: 400px; }
 }
