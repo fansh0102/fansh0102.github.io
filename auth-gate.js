@@ -59,6 +59,7 @@
       btn.addEventListener('click', function () {
         try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
         if (window.__cleanupTraining) window.__cleanupTraining();
+        if (window.__cleanupProjects) window.__cleanupProjects();
         location.reload();
       });
     });

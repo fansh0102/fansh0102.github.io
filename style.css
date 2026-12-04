@@ -497,6 +497,62 @@ html:not(.splashing) .splash:not(.is-leaving), .splash.is-hidden { display: none
   color: #0f5f7a;
   box-shadow: 0 2px 8px rgba(11, 22, 44, .06);
 }
+/* 机柜 3D 内嵌舞台 */
+[hidden] { display: none !important; }
+.rack-3d-stage {
+  position: relative;
+  padding: 10px;
+  background: #0d1117;
+  border-color: rgba(15, 23, 42, .16);
+}
+.rack-3d-loading {
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  border-radius: 12px;
+  background: #0d1117;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1b2c2;
+  font-size: 14px;
+}
+.rack-3d-frame {
+  width: 100%;
+  height: min(76vh, 720px);
+  min-height: 480px;
+  border: 0;
+  border-radius: 12px;
+  background: #0d1117;
+  display: block;
+}
+.rack-3d-stage:fullscreen,
+.rack-3d-stage.is-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+}
+.rack-3d-stage:fullscreen .rack-3d-frame,
+.rack-3d-stage.is-fs .rack-3d-frame {
+  height: 100%;
+  min-height: 100vh;
+  border-radius: 0;
+}
+.rack-3d-exit-fs {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 210;
+  background: rgba(15, 23, 42, .82);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .24);
+}
+@media (max-width: 720px) {
+  .rack-3d-loading, .rack-3d-frame { height: 70vh; min-height: 400px; }
+}
 .course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pdf-card { padding: 16px; }
 .pdf-status { text-align: center; padding: 56px 20px; color: var(--muted); font-size: 14.5px; }
