@@ -447,6 +447,37 @@ html:not(.splashing) .splash:not(.is-leaving), .splash.is-hidden { display: none
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   margin-bottom: 24px;
 }
+/* 项目卡片精简图文封面版 */
+.project-card-cover {
+  position: relative;
+  overflow: hidden;
+  min-height: 210px;
+  justify-content: space-between;
+}
+.project-card-cover > * { position: relative; z-index: 1; }
+.project-card-cover h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 0;
+  color: #0b162c;
+}
+.project-card-cover .course-foot {
+  justify-content: flex-end;
+  border-top-color: rgba(15, 23, 42, .08);
+}
+.project-card-sydney::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .48) 46%, rgba(255, 255, 255, .06) 100%),
+    url("assets/sydney-opera.webp") right center / cover no-repeat;
+  transition: transform .35s ease;
+  pointer-events: none;
+}
+.project-card-sydney:hover::before {
+  transform: scale(1.03);
+}
 .course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pdf-card { padding: 16px; }
 .pdf-status { text-align: center; padding: 56px 20px; color: var(--muted); font-size: 14.5px; }
