@@ -140,7 +140,7 @@ footer { margin-top: 72px; color: #9ca3af; font-size: 13px; text-align: center; 
   .item { break-inside: avoid; }
 }
 
-/* 首页黑色胶囊里的一句话签名，字体只含“无线进步”四个字（站酷庆科黄油体，SIL OFL 开源授权）
+/* 首页黑色胶囊里的一句话签名，字体只含“无限进步”四个字（站酷庆科黄油体，SIL OFL 开源授权）
    改了文字需要重新生成字体文件，否则新字会退回系统字体 */
 @font-face {
   font-family: "Motto";
@@ -148,3 +148,26 @@ footer { margin-top: 72px; color: #9ca3af; font-size: 13px; text-align: center; 
   font-display: swap;
 }
 .motto { font-family: "Motto", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 19px; font-weight: 400; letter-spacing: 2px; }
+
+/* 首页胶囊下方的公司名 */
+.company {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  margin: -18px 0 40px; color: var(--sub); font-size: 16px; font-weight: 500;
+}
+.company svg { width: 18px; height: 18px; }
+@media print { .company { justify-content: flex-start; margin: 0 0 16px; } }
+
+/* 首页“我所在的公司” */
+.co-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.co-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--text); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+.co-icon svg { width: 22px; height: 22px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.stats div { background: var(--soft); border-radius: 14px; padding: 14px 16px; }
+.stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.stats span { color: var(--muted); font-size: 13px; }
+.biz { margin-top: 16px; grid-template-columns: repeat(2, 1fr); }
+.biz .card { padding: 22px 24px; }
+.biz .card > svg { color: var(--sub); margin-bottom: 8px; }
+.biz h3 { font-size: 16px; }
+.biz p { margin: 4px 0 0; }
+@media (max-width: 720px) { .stats, .biz { grid-template-columns: 1fr; } }
