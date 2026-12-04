@@ -469,14 +469,33 @@ html:not(.splashing) .splash:not(.is-leaving), .splash.is-hidden { display: none
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background:
-    linear-gradient(100deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .48) 46%, rgba(255, 255, 255, .06) 100%),
-    url("assets/sydney-opera.webp") right center / cover no-repeat;
+    linear-gradient(100deg, rgba(255, 255, 255, .90) 0%, rgba(255, 255, 255, .64) 48%, rgba(255, 255, 255, .16) 100%),
+    url("assets/sydney-opera.webp") center 46% / cover no-repeat;
   transition: transform .35s ease;
   pointer-events: none;
 }
 .project-card-sydney:hover::before {
   transform: scale(1.03);
+}
+.project-card-sydney .course-top svg {
+  filter: drop-shadow(0 1px 4px rgba(255, 255, 255, .95));
+}
+.project-card-sydney h3 {
+  text-shadow: 0 1px 12px rgba(255, 255, 255, .95), 0 0 4px rgba(255, 255, 255, .85);
+}
+.project-card-sydney .course-foot {
+  border-top-color: rgba(15, 23, 42, .10);
+}
+.project-card-sydney .course-foot span {
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(6px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(6, 182, 212, .24);
+  color: #0f5f7a;
+  box-shadow: 0 2px 8px rgba(11, 22, 44, .06);
 }
 .course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pdf-card { padding: 16px; }
