@@ -6,8 +6,35 @@
   <title>Felix Fan</title>
   <meta name="description" content="Felix Fan 的个人主页：集群实施与硬件集成">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var skip = location.hash === '#skip';
+      try {
+        if (!skip && document.referrer) {
+          var r = new URL(document.referrer);
+          skip = r.origin === location.origin && /\/projects\.html$/i.test(r.pathname);
+        }
+      } catch (e) {}
+      if (!skip) document.documentElement.classList.add('splashing');
+    })();
+  </script>
 </head>
 <body>
+  <!-- 开屏极光特效（约 5 秒后进入主页） -->
+  <div id="splash" class="splash" aria-label="极光开屏动画">
+    <canvas id="splash-canvas" class="splash-canvas"></canvas>
+    <div class="splash-top">
+      <button type="button" id="splash-skip" class="splash-skip">跳过 · 5s →</button>
+    </div>
+    <div class="splash-center">
+      <div class="splash-name">Felix Fan</div>
+      <div class="splash-motto"><span class="dot"></span><span class="motto">无限进步</span></div>
+    </div>
+    <div class="splash-bottom">
+      <div class="splash-bar"><i id="splash-bar"></i></div>
+    </div>
+  </div>
+
   <!-- 左侧导航栏：各页面保持一致，只是 class="on" 的位置不同 -->
   <nav class="side">
     <a class="me" href="./" title="Felix Fan"><img src="avatar.jpg" alt="Felix Fan 的头像"></a>
@@ -92,5 +119,6 @@
     </div>
   </main>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script src="splash.js"></script>
 </body>
 </html>
