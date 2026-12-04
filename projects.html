@@ -6,69 +6,41 @@
   <title>项目 · Felix Fan</title>
   <meta name="description" content="项目经历与成果">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var k = '';
+      try { k = sessionStorage.getItem('felix_data_key') || ''; } catch (e) {}
+      if (!k) document.documentElement.classList.add('splashing');
+      window.__AUTH_ENDPOINT = "https://felix-web-auth.fansh0102.workers.dev/verify";
+    })();
+  </script>
 </head>
 <body>
-  <nav class="side">
-    <a class="me" href="./" title="Felix Fan"><img src="avatar.jpg" alt="Felix Fan 的头像"></a>
-    <a href="./"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>首页</span></a>
-    <a href="projects.html" class="on"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>项目</span></a>
-    <a href="training.html"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg><span>培训</span></a>
-    <a href="https://github.com/fansh0102" target="_blank" rel="noopener" class="bottom"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span></a>
-  </nav>
-
-  <main class="main">
-    <div class="wrap">
-      <h1>项目经历<br><span class="sub">做过的事与成果</span></h1>
-
-      <div class="pills">
-        <span class="pill dark"><span class="dot"></span>共 2 个项目</span>
-        <a class="pill" href="#p1"><span class="todo">项目一名称</span></a>
-        <a class="pill" href="#p2"><span class="todo">项目二名称</span></a>
-      </div>
-
-      <!--
-        复制一个 <article class="card item">…</article> 即可新增项目，
-        同时在上面的 pills 里加一个跳转胶囊。
-        id="p1"、"p2"… 对应首页“精选项目”卡片的链接。
-      -->
-      <article class="card item" id="p1">
-        <div class="item-head">
-          <h3 class="todo">项目一名称</h3>
-          <span class="date todo">2024.03 – 2024.09</span>
-        </div>
-        <div class="item-sub todo">担任角色，例如：后端负责人 · 3 人团队</div>
-        <p style="margin:0" class="todo">背景：这个项目是做什么的，要解决什么问题。</p>
-        <ul>
-          <li class="todo">我做了什么：核心工作 1。</li>
-          <li class="todo">我做了什么：核心工作 2。</li>
-          <li class="todo"><b>成果：</b>用数字说话，例如“日活从 1 万增长到 5 万”。</li>
-        </ul>
-        <div class="tags"><span>技术 1</span><span>技术 2</span><span>技术 3</span></div>
-        <!-- 有链接就取消注释填写：
-        <div class="pills" style="justify-content:flex-start;margin:16px 0 0">
-          <a class="pill" href="#">在线演示 →</a>
-          <a class="pill" href="#">源码 →</a>
-        </div>
-        -->
-      </article>
-
-      <article class="card item" id="p2">
-        <div class="item-head">
-          <h3 class="todo">项目二名称</h3>
-          <span class="date todo">2023.05 – 2023.12</span>
-        </div>
-        <div class="item-sub todo">担任角色</div>
-        <p style="margin:0" class="todo">背景。</p>
-        <ul>
-          <li class="todo">我做了什么。</li>
-          <li class="todo"><b>成果：</b>……</li>
-        </ul>
-        <div class="tags"><span>技术 1</span><span>技术 2</span></div>
-      </article>
-
-      <footer>© <span id="y"></span> Felix Fan · 由 GitHub Pages 托管</footer>
+  <!-- 开屏极光 + Google Authenticator 动态口令门禁 -->
+  <div id="splash" class="splash" aria-label="身份验证开屏">
+    <canvas id="splash-canvas" class="splash-canvas"></canvas>
+    <div class="splash-center">
+      <div class="splash-name">Felix Fan</div>
+      <div class="splash-motto"><span class="dot"></span><span class="motto">无限进步</span></div>
     </div>
-  </main>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+    <div class="splash-gate">
+      <div class="splash-gate-title">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Google Authenticator 动态验证</span>
+      </div>
+      <div class="splash-gate-sub">请输入 6 位动态口令解锁全部内容</div>
+      <form id="totp-form" class="totp-form" autocomplete="off">
+        <input id="totp-code" class="totp-input" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" autofocus>
+        <button type="submit" id="totp-submit" class="totp-btn">验证并进入 →</button>
+      </form>
+      <div id="totp-err" class="totp-err" role="alert"></div>
+    </div>
+  </div>
+
+  <div id="app-shell" hidden></div>
+
+  <script id="encrypted-page" type="application/json">{"iv":"L7P68pLoud73UN3y","data":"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"}</script>
+  <script src="splash.js"></script>
+  <script src="auth-gate.js"></script>
 </body>
 </html>

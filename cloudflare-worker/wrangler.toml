@@ -1,0 +1,6 @@
+name = "felix-web-auth"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://fansh0102.github.io"

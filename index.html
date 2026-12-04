@@ -4,148 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Felix Fan</title>
-  <meta name="description" content="Felix Fan 的个人主页：集群实施、硬件集成与软件部署">
+  <meta name="description" content="Felix Fan 的个人主页">
   <link rel="stylesheet" href="style.css">
   <script>
     (function () {
-      var skip = location.hash === '#skip';
-      try {
-        if (!skip && document.referrer) {
-          var r = new URL(document.referrer);
-          skip = r.origin === location.origin && /\/(projects|training)\.html$/i.test(r.pathname);
-        }
-      } catch (e) {}
-      if (!skip) document.documentElement.classList.add('splashing');
+      var k = '';
+      try { k = sessionStorage.getItem('felix_data_key') || ''; } catch (e) {}
+      if (!k) document.documentElement.classList.add('splashing');
+      window.__AUTH_ENDPOINT = "https://felix-web-auth.fansh0102.workers.dev/verify";
     })();
   </script>
 </head>
 <body>
-  <!-- 开屏极光特效（约 5 秒后进入主页） -->
-  <div id="splash" class="splash" aria-label="极光开屏动画">
+  <!-- 开屏极光 + Google Authenticator 动态口令门禁 -->
+  <div id="splash" class="splash" aria-label="身份验证开屏">
     <canvas id="splash-canvas" class="splash-canvas"></canvas>
-    <div class="splash-top">
-      <button type="button" id="splash-skip" class="splash-skip">跳过 · 5s →</button>
-    </div>
     <div class="splash-center">
       <div class="splash-name">Felix Fan</div>
       <div class="splash-motto"><span class="dot"></span><span class="motto">无限进步</span></div>
     </div>
-    <div class="splash-bottom">
-      <div class="splash-bar"><i id="splash-bar"></i></div>
+    <div class="splash-gate">
+      <div class="splash-gate-title">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Google Authenticator 动态验证</span>
+      </div>
+      <div class="splash-gate-sub">请输入 6 位动态口令解锁全部内容</div>
+      <form id="totp-form" class="totp-form" autocomplete="off">
+        <input id="totp-code" class="totp-input" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" autofocus>
+        <button type="submit" id="totp-submit" class="totp-btn">验证并进入 →</button>
+      </form>
+      <div id="totp-err" class="totp-err" role="alert"></div>
     </div>
   </div>
 
-  <!-- 左侧导航栏：各页面保持一致，只是 class="on" 的位置不同 -->
-  <nav class="side">
-    <a class="me" href="./" title="Felix Fan"><img src="avatar.jpg" alt="Felix Fan 的头像"></a>
-    <a href="./" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>首页</span></a>
-    <a href="projects.html"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>项目</span></a>
-    <a href="training.html"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg><span>培训</span></a>
-    <a href="https://github.com/fansh0102" target="_blank" rel="noopener" class="bottom"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span></a>
-  </nav>
+  <div id="app-shell" hidden></div>
 
-  <main class="main">
-    <div class="wrap">
-      <img class="hero-avatar" src="avatar.jpg" alt="Felix Fan 的头像">
-      <h1>你好，我是<br><span class="sub">Felix Fan</span></h1>
-
-      <div class="pills">
-        <span class="pill dark"><span class="dot"></span><span class="motto">无限进步</span></span>
-        <span class="pill"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>北京</span>
-        <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>2 年经验</span>
-        <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>集群实施</span>
-        <span class="pill"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>硬件集成</span>
-        <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10 3 2.5L8 15M13 15h4"/></svg>软件部署</span>
-      </div>
-      <p class="company"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>北京正阳恒卓科技有限公司</p>
-
-      <section class="card">
-        <p style="margin:0">我是 Felix Fan，坐标北京，目前在北京正阳恒卓科技有限公司从事<b>集群实施</b>、<b>硬件集成</b>与<b>软件部署</b>相关工作，已有 2 年经验。</p>
-      </section>
-
-      <!-- ===== 所在公司：内容整理自公司官网 zhengytech.com ===== -->
-      <h2>我所在的公司</h2>
-      <section class="card">
-        <div class="co-head">
-          <span class="co-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-          <div>
-            <h3>北京正阳恒卓科技有限公司</h3>
-            <div class="muted small">端到端算力中心解决方案服务商</div>
-          </div>
-        </div>
-        <p>公司聚焦 <b>AI 算力、无损网络和高速光互连</b>三个方向，是 NVIDIA 精英级合作伙伴。业务从 GPU、数据中心交换机、智能网卡 / DPU、光模块与高速线缆等设备，一直延伸到算力中心的集成交付和运维，已交付多个千卡级 AI 智算中心集群，客户覆盖大模型训练、互联网、金融等行业。</p>
-        <div class="stats">
-          <div><b>NVIDIA</b><span>精英级合作伙伴</span></div>
-          <div><b>千卡级</b><span>AI 智算中心集群交付</span></div>
-          <div><b>端到端</b><span>从设备到交付与运维</span></div>
-        </div>
-      </section>
-
-      <div class="grid biz">
-        <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg>
-          <h3>整体方案与全流程交付</h3>
-          <p class="muted small">数据中心整体解决方案，覆盖算力中心建设的全流程交付。</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-          <h3>算力设备销售及集成</h3>
-          <p class="muted small">GPU、交换机、智能网卡 / DPU、光模块等设备的供应与系统集成。</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
-          <h3>基础设施运维</h3>
-          <p class="muted small">算力中心基础设施的日常运维与保障。</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
-          <h3>AI 教育与人才培养</h3>
-          <p class="muted small">AI 基础设施、模型应用及 NVIDIA DLI 等培训课程。</p>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:16px">
-        <div class="small muted" style="margin-bottom:2px">相关技术领域</div>
-        <div class="tags" style="margin-top:8px">
-          <span>InfiniBand</span><span>Spectrum 以太网</span><span>Quantum-2</span><span>GPU 服务器</span>
-          <span>ConnectX 智能网卡</span><span>DPU</span><span>光模块 / AOC / DAC</span><span>HPC</span>
-        </div>
-      </div>
-
-      <div class="more">
-        <a class="pill" href="https://zhengytech.com/" target="_blank" rel="noopener">访问公司官网 →</a>
-      </div>
-      <p class="center small muted" style="margin:10px 0 0">公司信息整理自公司官网</p>
-
-      <h2>培训模块</h2>
-      <div class="course-grid">
-        <a class="card course-card" href="training.html?course=idc-ops">
-          <div class="course-top">
-            <span class="co-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
-            <span class="course-badge lock">需密码解锁</span>
-          </div>
-          <h3>运维培训</h3>
-          <p class="muted small">IDC 现场运维实战：数据中心布线逻辑、标签规范与故障排查。</p>
-          <div class="course-foot"><span>25 页原版 PPT 课件</span><span>进入 →</span></div>
-        </a>
-        <div class="card course-card upcoming">
-          <div class="course-top">
-            <span class="co-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10 3 2.5L8 15M13 15h4"/></svg></span>
-            <span class="course-badge">预留扩展位</span>
-          </div>
-          <h3>更多培训模块</h3>
-          <p class="muted small">后续可按专题继续添加独立小方块（如软件部署、集群压测等）。</p>
-          <div class="course-foot"><span>待补充</span><span>敬请期待</span></div>
-        </div>
-      </div>
-      <div class="more">
-        <a class="pill" href="training.html">进入培训中心 →</a>
-      </div>
-
-      <footer>© <span id="y"></span> Felix Fan · 由 GitHub Pages 托管</footer>
-    </div>
-  </main>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script id="encrypted-page" type="application/json">{"iv":"dRLbcdk65ayPV+J/","data":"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"}</script>
   <script src="splash.js"></script>
+  <script src="auth-gate.js"></script>
 </body>
 </html>

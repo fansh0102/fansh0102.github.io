@@ -3,8 +3,18 @@ CLAUDE.md
 AGENTS.md
 GEMINI.md
 
-# 培训模块本地明文源文件与加密工具（不推送到公开仓库）
-training.src.html
-idc-ops-training.pdf
+# 本地明文源文件、密钥与构建工具（严禁提交到公开仓库）
+.wrangler/
+.env.local
+src/
 slides_src/
+slides_src_company/
+idc-ops-training.pdf
+zyhz-overview.pptx
+zyhz-overview.pdf
+training.src.html
 encrypt-training.mjs
+build-site.mjs
+setup-totp.mjs
+dev-auth-server.mjs
+bind-totp.html
