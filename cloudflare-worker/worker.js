@@ -58,12 +58,18 @@ async function generateTotpAt(secretBytes, counter) {
   return String(binary % 1000000).padStart(6, '0');
 }
 
+// Google Authenticator 固定按 30 秒生成一次动态码；
+// 将历史容错窗口扩展至过去 6 个步长（-6 ~ +1，即最近 3 分钟内生成过的口令均有效），无需重新绑定手机 App
+const TOTP_STEP_SECONDS = 30;
+const TOTP_PAST_WINDOW = 6;
+const TOTP_FUTURE_WINDOW = 1;
+
 async function verifyTotp(secret, code) {
   if (!/^\d{6}$/.test(code)) return false;
   const secretBytes = decodeBase32(secret);
   if (!secretBytes.length) return false;
-  const currentCounter = Math.floor(Date.now() / 1000 / 30);
-  for (const delta of [-1, 0, 1]) {
+  const currentCounter = Math.floor(Date.now() / 1000 / TOTP_STEP_SECONDS);
+  for (let delta = -TOTP_PAST_WINDOW; delta <= TOTP_FUTURE_WINDOW; delta++) {
     const expected = await generateTotpAt(secretBytes, currentCounter + delta);
     if (timingSafeEqual(expected, code)) return true;
   }
