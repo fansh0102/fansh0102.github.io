@@ -327,6 +327,12 @@
       });
     } else {
       document.documentElement.classList.remove('share-isolated');
+      if (shareMode) {
+        appShell.querySelectorAll('.side a[target="_blank"], .side [data-site-lock], .side a.me').forEach(function (el) {
+          el.hidden = true;
+          el.style.display = 'none';
+        });
+      }
     }
 
     appShell.querySelectorAll('[data-site-share]').forEach(function (btn) {
@@ -498,6 +504,7 @@
         if (res.ok) {
           shareMode = true;
           shareScope = res.scope;
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
           try {
             sessionStorage.setItem(SHARE_SESSION_KEY, JSON.stringify({
               token: activeShareToken,
