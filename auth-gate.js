@@ -180,8 +180,8 @@
       '  <div class="share-field">',
       '    <div class="share-label">访问范围</div>',
       '    <div class="share-opts" id="share-scope-opts">',
-      '      <button type="button" class="pill on" data-scope-val="current">仅当前页 / 当前模块</button>',
-      '      <button type="button" class="pill" data-scope-val="all">全站可访问</button>',
+      '      <button type="button" class="pill on" data-scope-val="current">仅当前页 / 当前模块（隐藏左侧导航）</button>',
+      '      <button type="button" class="pill" data-scope-val="all">全站可访问（保留左侧导航）</button>',
       '    </div>',
       '  </div>',
       '  <div class="share-field">',
@@ -273,7 +273,7 @@
         } catch (ce) {
           copiedText = '请手动复制上方链接 · ';
         }
-        metaEl.textContent = copiedText + '有效期至 ' + formatDateTime(data.expiresAt) + (scope === 'all' ? '（全站可用）' : '（仅限当前分享页）');
+        metaEl.textContent = copiedText + '有效期至 ' + formatDateTime(data.expiresAt) + (scope === 'all' ? '（全站可访问）' : '（仅限当前内容，已隐藏左侧其它模块）');
       } catch (err) {
         errBox.textContent = '请求鉴权服务失败，请检查网络连接或 Worker 配置。';
       } finally {
@@ -320,6 +320,15 @@
       });
     });
 
+    if (shareMode && shareScope && shareScope !== 'all') {
+      document.documentElement.classList.add('share-isolated');
+      appShell.querySelectorAll('.side').forEach(function (nav) {
+        nav.remove();
+      });
+    } else {
+      document.documentElement.classList.remove('share-isolated');
+    }
+
     appShell.querySelectorAll('[data-site-share]').forEach(function (btn) {
       if (shareMode) {
         btn.hidden = true;
@@ -334,6 +343,21 @@
     }
     if (window.__initProjectsView) {
       window.__initProjectsView(appShell);
+    }
+
+    if (shareMode) {
+      appShell.querySelectorAll('.course-bar').forEach(function (bar) {
+        var hasVisible = Array.prototype.some.call(bar.children, function (ch) {
+          if (ch.hidden || ch.style.display === 'none') return false;
+          if (ch.classList.contains('course-actions')) {
+            return Array.prototype.some.call(ch.children, function (sub) {
+              return !sub.hidden && sub.style.display !== 'none';
+            });
+          }
+          return true;
+        });
+        if (!hasVisible) bar.hidden = true;
+      });
     }
   }
 
