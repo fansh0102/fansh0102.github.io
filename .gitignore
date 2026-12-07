@@ -18,3 +18,4 @@ build-site.mjs
 setup-totp.mjs
 dev-auth-server.mjs
 bind-totp.html
+offline/
