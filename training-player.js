@@ -214,6 +214,7 @@
     function openCourse(courseId) {
       var meta = COURSES[courseId];
       if (!meta) return;
+      if (window.__isShareAllowed && !window.__isShareAllowed('training.html?course=' + encodeURIComponent(courseId))) return;
       activeCourseId = courseId;
       currentSlide = 0;
       hub.hidden = true;
@@ -240,6 +241,7 @@
     }
 
     function backToHub() {
+      if (window.__isShareAllowed && !window.__isShareAllowed('training.html')) return;
       exitFullscreen();
       exitHtmlFullscreen();
       activeCourseId = '';
@@ -399,6 +401,10 @@
         else if ((e.key === 'f' || e.key === 'F')) toggleFullscreen();
         else if (e.key === 'Escape') exitFullscreen();
       });
+    }
+
+    if (window.__isShareMode && window.__isShareMode() && window.__isShareAllowed && !window.__isShareAllowed('training.html')) {
+      rootEl.querySelectorAll('[data-back-hub]').forEach(function (b) { b.hidden = true; });
     }
 
     try {

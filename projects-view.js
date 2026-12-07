@@ -71,9 +71,26 @@
       submods.forEach(function (m) { m.hidden = true; });
     }
 
+    function applyShareScopeGuards() {
+      if (!window.__isShareMode || !window.__isShareMode()) return;
+      if (!window.__isShareAllowed('projects.html')) {
+        rootEl.querySelectorAll('[data-back-project-hub]').forEach(function (b) { b.hidden = true; });
+      }
+      rootEl.querySelectorAll('[data-back-project-sub]').forEach(function (b) {
+        var pid = b.getAttribute('data-back-project-sub');
+        if (!window.__isShareAllowed('projects.html?project=' + encodeURIComponent(pid))) {
+          b.hidden = true;
+        }
+      });
+    }
+
     function openProject(projectId, moduleId) {
       var target = rootEl.querySelector('#project-' + projectId);
       if (!target) return;
+      var dest = moduleId
+        ? ('projects.html?project=' + encodeURIComponent(projectId) + '&module=' + encodeURIComponent(moduleId))
+        : ('projects.html?project=' + encodeURIComponent(projectId));
+      if (window.__isShareAllowed && !window.__isShareAllowed(dest)) return;
       hub.hidden = true;
       details.forEach(function (d) { d.hidden = d !== target; });
 
@@ -98,6 +115,7 @@
     }
 
     function backToHub() {
+      if (window.__isShareAllowed && !window.__isShareAllowed('projects.html')) return;
       details.forEach(function (d) {
         d.hidden = true;
         resetSubViews(d);
@@ -162,6 +180,8 @@
         document.documentElement.classList.remove('ppt-fs-open');
       });
     });
+
+    applyShareScopeGuards();
 
     try {
       var params = new URLSearchParams(location.search);
