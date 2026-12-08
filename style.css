@@ -723,4 +723,118 @@ html.share-isolated .course-actions { flex: 1; justify-content: space-between; }
   html.share-isolated .wrap { padding: 32px 18px 48px; }
 }
 
+/* ===== 首页专业认证卡片与大图灯箱 ===== */
+.cert-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 280px);
+  gap: 24px;
+  align-items: center;
+}
+.cert-icon {
+  background: linear-gradient(135deg, #064e3b 0%, #15803d 55%, #0284c7 100%);
+}
+.cert-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.cert-meta > div {
+  background: linear-gradient(135deg, rgba(235, 243, 251, .88), rgba(236, 253, 245, .7));
+  border: 1px solid rgba(56, 189, 248, .18);
+  border-radius: 12px;
+  padding: 10px 13px;
+}
+.cert-meta span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cert-meta b {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.cert-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: zoom-in;
+  box-shadow: 0 8px 24px rgba(14, 116, 144, .1);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.cert-preview:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, .55);
+  box-shadow: 0 14px 32px rgba(14, 116, 144, .16);
+}
+.cert-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cert-zoom-tip {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(11, 22, 44, .72);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+@media (max-width: 720px) {
+  .cert-card { grid-template-columns: 1fr; gap: 18px; }
+}
+@media print {
+  .cert-zoom-tip, .cert-lb { display: none !important; }
+  .cert-card { break-inside: avoid; }
+}
+.cert-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: rgba(6, 14, 28, .88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.cert-lb img {
+  max-width: min(92vw, 1080px);
+  max-height: 86vh;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.cert-lb-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(15, 23, 42, .75);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.cert-lb-close:hover { background: rgba(30, 41, 59, .95); }
+
+
 

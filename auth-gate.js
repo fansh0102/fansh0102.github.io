@@ -344,6 +344,37 @@
       }
     });
 
+    appShell.querySelectorAll('[data-cert-zoom]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var img = btn.querySelector('img');
+        if (!img || !img.src) return;
+        var lb = document.getElementById('cert-lb');
+        if (!lb) {
+          lb = document.createElement('div');
+          lb.id = 'cert-lb';
+          lb.className = 'cert-lb';
+          lb.hidden = true;
+          lb.setAttribute('role', 'dialog');
+          lb.setAttribute('aria-modal', 'true');
+          lb.setAttribute('aria-label', '认证证书大图预览');
+          lb.innerHTML = '<button type="button" class="cert-lb-close" aria-label="关闭">×</button><img alt="认证证书大图">';
+          document.body.appendChild(lb);
+          var closeLb = function () { lb.hidden = true; };
+          lb.querySelector('.cert-lb-close').addEventListener('click', closeLb);
+          lb.addEventListener('click', function (e) {
+            if (e.target === lb) closeLb();
+          });
+          window.addEventListener('keydown', function (e) {
+            if (!lb.hidden && e.key === 'Escape') closeLb();
+          });
+        }
+        var lbImg = lb.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '认证证书';
+        lb.hidden = false;
+      });
+    });
+
     if (window.__initTrainingPlayer) {
       window.__initTrainingPlayer(appShell);
     }
